@@ -1410,7 +1410,7 @@ function renderLocator(rec) {
   if (ownClip) {
     html += '<div class="own-clip">';
     html += '<video controls playsinline preload="metadata" poster="' + ownClip.poster + '" aria-label="Steve\'s clip of ' + esc(rec.artist) + ' – ' + esc(rec.album) + ' playing on his turntable"><source src="' + ownClip.src + '" type="video/mp4" /></video>';
-    html += '<p class="own-cap"><strong>Steve\'s clip.</strong> Filmed on Steve\'s turntable — this replaces the streamed preview for this record.' + (ownClip.track ? ' Playing: ' + esc(ownClip.track) + '.' : '') + '</p>';
+    html += '<p class="own-cap"><strong>Steve\'s clip.</strong> Filmed on Steve\'s turntable — this replaces the streamed preview for this record.' + (ownClip.track ? ' Playing: ' + esc(ownClip.track) + '.' : '') + ' Tap play to hear it — if it stays silent, check your phone isn\'t on mute.</p>';
     html += '</div>';
   } else {
     html += '<div class="listen">';
@@ -1445,6 +1445,11 @@ function renderLocator(rec) {
   locatorEl.innerHTML = html;
   locatorEl.hidden = false;
   document.body.style.overflow = "hidden";
+
+  /* Steve's clips carry the sound of the record — make sure the player
+     starts unmuted at full volume. */
+  var ownVideo = locatorEl.querySelector(".own-clip video");
+  if (ownVideo) { ownVideo.muted = false; ownVideo.defaultMuted = false; ownVideo.volume = 1; }
 
   var closeEl = document.getElementById("locClose");
   closeEl.addEventListener("click", function () { hideLocator(); });
