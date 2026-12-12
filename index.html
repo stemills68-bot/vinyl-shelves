@@ -140,6 +140,71 @@
   .surprise-btn:hover, .surprise-btn:focus-visible { background: var(--accent-deep); border-color: var(--accent-deep); }
   .surprise-note { font-size: 13.5px; color: var(--ink-soft); }
 
+  /* New in — latest arrival strip */
+  .new-in { margin: 0 0 26px; }
+  .new-in h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px; margin: 0 0 6px; line-height: 1.15;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .new-in-intro { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 640px; }
+  .new-in-card {
+    display: flex; gap: 16px; align-items: center; width: 100%; max-width: 640px;
+    text-align: left; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; cursor: pointer; color: var(--ink);
+    font: inherit; box-shadow: 0 2px 10px rgba(34,24,10,.06);
+  }
+  .new-in-card:hover, .new-in-card:focus-visible { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+  .new-in-cover {
+    flex: none; width: 72px; height: 72px; border-radius: 8px;
+    background: linear-gradient(145deg, #2b2118, #171310); color: #f2ead9;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 1px solid var(--line); text-align: center; padding: 6px;
+  }
+  .new-in-cover .disc { font-size: 22px; line-height: 1; opacity: .9; }
+  .new-in-cover .cov-t { font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .new-in-meta { flex: 1; min-width: 0; }
+  .new-in-meta .nim-artist { font-weight: 700; font-size: 16.5px; line-height: 1.3; }
+  .new-in-meta .nim-album { font-style: italic; }
+  .new-in-meta .nim-sub { display: block; margin-top: 4px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; }
+  .new-in-meta .nim-cta { display: block; margin-top: 6px; font-size: 13.5px; font-weight: 700; color: var(--accent-deep); }
+  .new-badge {
+    display: inline-block; padding: 2px 9px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; white-space: nowrap;
+  }
+  .new-badge-inline {
+    display: inline-block; margin-left: 7px; padding: 1px 7px; border-radius: 999px;
+    background: #1a7a3a; color: #fff; font-size: 11px; font-weight: 700;
+    letter-spacing: .02em; vertical-align: 1px; white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) { .new-badge-inline { background: #2e9e52; } }
+
+  /* On the hunt — Weller wantlist */
+  .hunt { margin-top: 36px; }
+  .hunt h2 { font-family: Georgia, "Times New Roman", serif; font-size: 24px; margin: 0 0 6px; line-height: 1.15; }
+  .hunt-intro { margin: 0 0 6px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); max-width: 680px; }
+  .hunt-note { margin: 0 0 16px; font-size: 14.5px; line-height: 1.55; max-width: 680px; padding: 11px 14px; background: var(--accent-soft); border-radius: 8px; }
+  .hunt-groups { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  @media (max-width: 820px) { .hunt-groups { grid-template-columns: 1fr; } }
+  .hunt-group { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 10px; }
+  .hunt-group h3 { margin: 0 0 10px; font-size: 15px; line-height: 1.3; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .hunt-group h3 span { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); }
+  .hunt-group ul { list-style: none; margin: 0; padding: 0; }
+  .hunt-group li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; }
+  .hunt-group li:first-child { border-top: 0; padding-top: 2px; }
+  .hunt-group .hunt-year { flex: none; color: var(--ink-soft); font-variant-numeric: tabular-nums; font-size: 13.5px; }
+
+  /* Watch the reel link in the pop-up */
+  .reel-link {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 11px 13px;
+    border: 1.5px solid var(--accent); border-radius: 8px; background: var(--surface);
+    color: var(--accent-deep); text-decoration: none; font-weight: 700; font-size: 14.5px; line-height: 1.35;
+  }
+  .reel-link:hover, .reel-link:focus-visible { background: var(--accent-soft); }
+  .reel-link .reel-play { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+  .reel-link .reel-sub { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-soft); margin-top: 1px; }
+
   /* Browse by genre */
   .genres { margin-top: 32px; }
   .genres h2 {
@@ -668,6 +733,19 @@
     </div>
   </header>
 
+  <section class="new-in" aria-labelledby="newInHead">
+    <h2 id="newInHead">New in <span class="new-badge">Latest arrival</span></h2>
+    <p class="new-in-intro">The most recent addition to the shelves — the one that arrived last and shuffled everything after it up a place.</p>
+    <button type="button" class="new-in-card" id="newInCard" aria-label="Find Dijon – Baby on the shelves">
+      <span class="new-in-cover" aria-hidden="true"><span class="disc">◉</span><span class="cov-t">Baby</span></span>
+      <span class="new-in-meta">
+        <span class="nim-artist">Dijon – <span class="nim-album">Baby</span></span> <span class="new-badge-inline">New in</span>
+        <span class="nim-sub">2025 · #56 in the catalogue · Cube 1 — between Depeche Mode and Dire Straits. Silver vinyl, named after Dijon's son.</span>
+        <span class="nim-cta">Tap to find it on the shelves →</span>
+      </span>
+    </button>
+  </section>
+
   <div class="layout">
     <div>
       <div class="photo-wrap">
@@ -696,6 +774,48 @@
     <p class="genres-intro">Rather browse by sound than by shelf? Pick a genre to see every record filed under it — tap any record to pinpoint it on the shelves, see its cover and hear a preview.</p>
     <div class="quick-btns" id="genreBtns"></div>
     <div class="genre-list-wrap" id="genreList"></div>
+  </section>
+
+  <section class="hunt" aria-labelledby="huntHead">
+    <h2 id="huntHead">On the hunt</h2>
+    <p class="hunt-intro">I'm completing the full Paul Weller set across The Jam, The Style Council and solo — 19 still to find. Original copies where I can, VG+ or better. When one lands, it moves into “New in” above and onto the shelves.</p>
+    <p class="hunt-note"><strong>Already on their way:</strong> The Style Council – <em>Confessions of a Pop Group</em> and <em>The Cost of Loving</em> — so the hunt is really down to the 19 below.</p>
+    <div class="hunt-groups">
+      <div class="hunt-group">
+        <h3>The Jam <span>4 to find</span></h3>
+        <ul>
+          <li><span>This Is the Modern World</span><span class="hunt-year">1977</span></li>
+          <li><span>All Mod Cons</span><span class="hunt-year">1978</span></li>
+          <li><span>Setting Sons</span><span class="hunt-year">1979</span></li>
+          <li><span>The Gift</span><span class="hunt-year">1982</span></li>
+        </ul>
+      </div>
+      <div class="hunt-group">
+        <h3>The Style Council <span>1 to find</span></h3>
+        <ul>
+          <li><span>Modernism: A New Decade</span><span class="hunt-year">1998</span></li>
+        </ul>
+      </div>
+      <div class="hunt-group">
+        <h3>Paul Weller — solo <span>14 to find</span></h3>
+        <ul>
+          <li><span>Heavy Soul</span><span class="hunt-year">1997</span></li>
+          <li><span>Heliocentric</span><span class="hunt-year">2000</span></li>
+          <li><span>Illumination</span><span class="hunt-year">2002</span></li>
+          <li><span>Studio 150</span><span class="hunt-year">2004</span></li>
+          <li><span>As Is Now</span><span class="hunt-year">2005</span></li>
+          <li><span>22 Dreams</span><span class="hunt-year">2008</span></li>
+          <li><span>Wake Up the Nation</span><span class="hunt-year">2010</span></li>
+          <li><span>Sonik Kicks</span><span class="hunt-year">2012</span></li>
+          <li><span>Saturns Pattern</span><span class="hunt-year">2015</span></li>
+          <li><span>A Kind Revolution</span><span class="hunt-year">2017</span></li>
+          <li><span>True Meanings</span><span class="hunt-year">2018</span></li>
+          <li><span>On Sunset</span><span class="hunt-year">2020</span></li>
+          <li><span>66</span><span class="hunt-year">2024</span></li>
+          <li><span>Find El Dorado</span><span class="hunt-year">2025</span></li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <footer>
@@ -986,7 +1106,7 @@ function showCompartment(id, scroll) {
     html += '<ol class="records">';
     for (var j = 0; j < c.records.length; j++) {
       var r = c.records[j];
-      html += '<li data-n="' + r[0] + '"><span class="n">#' + r[0] + '</span><span class="who"><span class="artist">' + esc(r[1]) + '</span> – <span class="album">' + esc(r[2]) + '</span>' + (OWN_CLIPS[r[0]] ? '<span class="clip-tag">▶ Steve\'s clip</span>' : '') + '</span><span class="yr">' + r[3] + '</span></li>';
+      html += '<li data-n="' + r[0] + '"><span class="n">#' + r[0] + '</span><span class="who"><span class="artist">' + esc(r[1]) + '</span> – <span class="album">' + esc(r[2]) + '</span>' + (OWN_CLIPS[r[0]] ? '<span class="clip-tag">▶ Steve\'s clip</span>' : '') + (NEW_ARRIVALS[r[0]] ? '<span class="new-badge-inline">New in</span>' : '') + '</span><span class="yr">' + r[3] + '</span></li>';
     }
     html += '</ol>';
   } else {
@@ -1036,12 +1156,29 @@ for (var m = 0; m < allBubbles.length; m++) {
 var locatorEl = document.getElementById("locator");
 var suppressClear = false;
 
+/* New arrivals — flag a catalogue number here (isNew) and it gets a
+   "New in" badge in lists and its pop-up, and can be featured in the
+   New in strip at the top. Swap the number when the next record lands. */
+var NEW_ARRIVALS = { 56: true };
+
+/* Reel links — records Steve has posted a reel for. Shown as a
+   "Watch the reel" link in that record's pop-up only. */
+var REEL_LINKS = {
+  88:  { url: "https://www.instagram.com/reel/DgieJJVOtGf/", platform: "Instagram" },
+  92:  { url: "https://www.instagram.com/reel/DgkyI2auJN5/", platform: "Instagram" },
+  93:  { url: "https://www.instagram.com/reel/Dgk5A2Qucnf/", platform: "Instagram" },
+  157: { url: "https://www.instagram.com/reel/Dgm7siWOYmi/", platform: "Instagram" },
+  158: { url: "https://www.instagram.com/reel/DgnM-zYszlt/", platform: "Instagram" },
+  160: { url: "https://www.tiktok.com/@stevevinyl/video/7717270348386995458", platform: "TikTok" },
+  168: { url: "https://www.instagram.com/reel/DgvEjgVOaHA/", platform: "Instagram" }
+};
+
 var ALL = [];
 var BYNUM = {};
 for (var ci = 0; ci < COMPARTMENTS.length; ci++) {
   (function (c) {
     for (var ri = 0; ri < c.records.length; ri++) {
-      var rec = { n: c.records[ri][0], artist: c.records[ri][1], album: c.records[ri][2], year: c.records[ri][3], comp: c, idx: ri };
+      var rec = { n: c.records[ri][0], artist: c.records[ri][1], album: c.records[ri][2], year: c.records[ri][3], comp: c, idx: ri, isNew: !!NEW_ARRIVALS[c.records[ri][0]], reel: REEL_LINKS[c.records[ri][0]] || null };
       ALL.push(rec);
       BYNUM[rec.n] = rec;
     }
@@ -1425,8 +1562,8 @@ function renderLocator(rec) {
   var html = "";
   html += '<div class="loc-card">';
   html += '<div class="loc-head">';
-  html += '<p class="kicker">' + esc(c.unit) + ' · ' + esc(c.name) + ' · #' + rec.n + '</p>';
-  html += '<h3>' + esc(rec.artist) + ' – <em>' + esc(rec.album) + '</em></h3>';
+  html += '<p class="kicker">' + esc(c.unit) + ' · ' + esc(c.name) + ' · #' + rec.n + (rec.isNew ? ' · New in' : '') + '</p>';
+  html += '<h3>' + esc(rec.artist) + ' – <em>' + esc(rec.album) + '</em>' + (rec.isNew ? ' <span class="new-badge-inline">New in</span>' : '') + '</h3>';
   html += '<button type="button" class="loc-close" id="locClose" aria-label="Close"><span class="x" aria-hidden="true">&times;</span> Close</button>';
   html += '</div>';
   html += '<div class="loc-body">';
@@ -1457,6 +1594,10 @@ function renderLocator(rec) {
     html += '<button type="button" class="play-btn" id="playBtn" disabled aria-label="Play a 30-second preview">▶</button>';
     html += '<div class="listen-meta"><span class="lt" id="listenTitle"><span class="spinner" aria-hidden="true"></span>Finding a preview…</span><span class="ls" id="listenSub">30-second snippet from this album</span></div>';
     html += '</div>';
+  }
+  var reel = REEL_LINKS[rec.n];
+  if (reel) {
+    html += '<a class="reel-link" href="' + esc(reel.url) + '" target="_blank" rel="noopener"><span class="reel-play" aria-hidden="true">▶</span><span>Watch the reel on ' + esc(reel.platform) + '<span class="reel-sub">Steve posted a reel for this record — opens on ' + esc(reel.platform) + '</span></span></a>';
   }
   html += '<div class="spines">';
   for (var i = 0; i < total; i++) {
@@ -1650,6 +1791,15 @@ document.addEventListener("keydown", function (e) {
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLightbox(); });
 })();
 
+/* New in card: open the featured new arrival (#56, flagged in NEW_ARRIVALS) */
+var newInCard = document.getElementById("newInCard");
+if (newInCard) {
+  newInCard.addEventListener("click", function () {
+    var rec = BYNUM[56];
+    if (rec) selectRecord(rec, false);
+  });
+}
+
 /* Surprise me: open a random record's pop-up */
 var surpriseBtn = document.getElementById("surpriseBtn");
 if (surpriseBtn) {
@@ -1710,7 +1860,7 @@ function showGenre(name) {
   for (var j = 0; j < g.nums.length; j++) {
     var r = BYNUM[g.nums[j]];
     if (!r) continue;
-    html += '<li data-n="' + r.n + '"><span class="n">#' + r.n + '</span><span class="who"><span class="artist">' + esc(r.artist) + '</span> – <span class="album">' + esc(r.album) + '</span>' + (OWN_CLIPS[r.n] ? '<span class="clip-tag">▶ Steve\'s clip</span>' : '') + '</span><span class="yr">' + r.year + '</span></li>';
+    html += '<li data-n="' + r.n + '"><span class="n">#' + r.n + '</span><span class="who"><span class="artist">' + esc(r.artist) + '</span> – <span class="album">' + esc(r.album) + '</span>' + (OWN_CLIPS[r.n] ? '<span class="clip-tag">▶ Steve\'s clip</span>' : '') + (NEW_ARRIVALS[r.n] ? '<span class="new-badge-inline">New in</span>' : '') + '</span><span class="yr">' + r.year + '</span></li>';
   }
   html += '</ol></div>';
   genreList.innerHTML = html;
