@@ -217,6 +217,11 @@
   .genres-intro { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--ink-soft); max-width: 640px; }
   .genre-list-wrap { margin-top: 16px; max-width: 720px; }
 
+  /* Albums by year */
+  .years { margin-top: 32px; }
+  .year-list-wrap { margin-top: 16px; max-width: 720px; display: flex; flex-direction: column; gap: 18px; }
+  .year-list-wrap ol.records { max-height: none; overflow-y: visible; }
+
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
@@ -311,6 +316,7 @@
   }
   .panel-head .meta { margin: 0; font-size: 14px; color: var(--ink-soft); }
   .panel-head .firstlast { margin: 6px 0 0; font-size: 14px; }
+  .panel-head .year-note { margin: 7px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); font-style: italic; }
   ol.records {
     list-style: none;
     margin: 0;
@@ -812,6 +818,12 @@
     <div class="genre-list-wrap" id="genreList"></div>
   </section>
 
+  <section class="genres years" aria-labelledby="yearHead">
+    <h2 id="yearHead">Albums by year</h2>
+    <p class="genres-intro">Every record in the collection grouped by its release year, newest first — each year in catalogue order. Tap any record to see its cover, pressing notes, and its clip or reel where there is one.</p>
+    <div class="year-list-wrap" id="yearList"></div>
+  </section>
+
   <section class="hunt" aria-labelledby="huntHead">
     <h2 id="huntHead">On the hunt</h2>
     <p class="hunt-intro">I'm completing the full Paul Weller set across The Jam, The Style Council and solo — 19 still to find. Original copies where I can, VG+ or better. When one lands, it moves into “New in” above and onto the shelves. The latest three — <em>Confessions of a Pop Group</em>, <em>The Cost Of Loving</em> and <em>Introducing The Style Council</em> — have all arrived.</p>
@@ -1239,6 +1251,8 @@ function hideLocator() {
   if (found) found.classList.remove("found");
   var gFound = document.querySelector("#genreList li.found");
   if (gFound) gFound.classList.remove("found");
+  var yFounds = document.querySelectorAll("#yearList li.found");
+  for (var yfi = 0; yfi < yFounds.length; yfi++) yFounds[yfi].classList.remove("found");
   /* Closing the pop-up also clears the finder, ready for the next search */
   if (typeof finderInput !== "undefined" && finderInput) finderInput.value = "";
   if (typeof closeResults === "function") closeResults();
@@ -1858,6 +1872,8 @@ if (surpriseBtn) {
     selectRecord(rec, false);
     var gl = document.querySelector('#genreList li[data-n="' + rec.n + '"]');
     if (gl) gl.classList.add("found");
+    var yl = document.querySelector('#yearList li[data-n="' + rec.n + '"]');
+    if (yl) yl.classList.add("found");
   });
 }
 
@@ -1940,6 +1956,124 @@ genreList.addEventListener("click", function (e) {
     li.classList.add("found");
   }
 });
+
+/* ---------- Albums by year ----------
+   Every record grouped under its release year, years newest first.
+   Within each year, records stay in catalogue order (ALL is already
+   in catalogue order). Built from the same data as the shelf and
+   genre views, so counts and pop-ups stay in sync. */
+var YEAR_NOTES = {
+  2026: "Harry Styles' 'Kiss All the Time. Disco, Occasionally.' scores the century's biggest UK vinyl opening week and leads the year's sales on wax.",
+  2025: "Oasis's reunion tour is the live story of the year; Taylor Swift's 'The Life of a Showgirl' is Britain's biggest album.",
+  2024: "Taylor Swift's 'The Tortured Poets Department' is the year's biggest album in the UK and worldwide; Oasis announce their reunion.",
+  2023: "The Weeknd's hits collection 'The Highlights' is Britain's biggest album, as Taylor Swift's Eras Tour becomes the first billion-dollar tour.",
+  2022: "Harry Styles' 'Harry's House' is Britain's biggest album of the year; Taylor Swift's 'Midnights' spearheads a record-breaking year for vinyl.",
+  2021: "Adele's '30' is the year's biggest seller, and ABBA return with 'Voyage', their first studio album in 40 years.",
+  2020: "BTS's 'Map of the Soul: 7' is the year's biggest seller worldwide, as lockdown brings live music to a standstill.",
+  2019: "Lewis Capaldi's debut tops UK sales; Billie Eilish's debut album turns the 17-year-old into a global star.",
+  2018: "'The Greatest Showman' soundtrack is Britain's biggest album of the year, a word-of-mouth phenomenon that refuses to leave the charts.",
+  2016: "Music loses David Bowie and Prince within months; Adele's '25' tops UK album sales for a second consecutive year.",
+  2015: "Adele's '25' shatters opening-week records on both sides of the Atlantic and finishes as the year's biggest seller worldwide.",
+  2014: "Ed Sheeran's 'x' is Britain's biggest album of the year; Disney's 'Frozen' soundtrack tops worldwide sales.",
+  2012: "Emeli Sandé's 'Our Version of Events' tops UK sales, while Adele's '21' is the world's biggest seller for a second year.",
+  2011: "Adele's '21' is the year's biggest seller in Britain and worldwide — the first act of a decade-defining reign.",
+  2009: "Susan Boyle's 'I Dreamed a Dream' tops UK sales in the year the world mourns Michael Jackson.",
+  2008: "Duffy's 'Rockferry' is Britain's biggest album; Coldplay's 'Viva la Vida' finishes the year as the world's top seller.",
+  2007: "Amy Winehouse's 'Back to Black' is Britain's biggest seller of the year; Radiohead let fans name their price for 'In Rainbows'.",
+  2006: "Snow Patrol's 'Eyes Open' tops UK sales; Arctic Monkeys release the fastest-selling debut album in UK chart history.",
+  2004: "Usher's 'Confessions' is the year's biggest seller worldwide; the Scissor Sisters' debut tops the UK sales chart.",
+  2002: "Eminem's 'The Eminem Show' is the year's biggest seller worldwide; Robbie Williams' 'Escapology' tops sales in Britain.",
+  2000: "The Beatles' compilation '1' is the year's biggest seller worldwide, three decades after the band split up.",
+  1999: "Shania Twain's 'Come On Over' tops UK sales; Napster launches, and file-sharing begins to turn the industry upside down.",
+  1998: "The Corrs' 'Talk on Corners' is Britain's biggest album, while the 'Titanic' soundtrack conquers the world.",
+  1997: "Oasis's 'Be Here Now' becomes the fastest-selling album in UK chart history; Elton John's rewritten 'Candle in the Wind' outsells every single ever.",
+  1996: "Alanis Morissette's 'Jagged Little Pill' tops UK sales for the year; the Spice Girls arrive with 'Wannabe' and Girl Power.",
+  1995: "Robson & Jerome are, improbably, Britain's biggest sellers; Oasis's '(What's the Story) Morning Glory?' becomes the monument of Britpop.",
+  1994: "Bon Jovi's greatest-hits set 'Cross Road' tops UK sales, as Britpop erupts with Oasis's 'Definitely Maybe' and Blur's 'Parklife'.",
+  1993: "Meat Loaf's 'Bat Out of Hell II' is Britain's biggest album, sixteen years after the original; Radiohead release their debut.",
+  1992: "Whitney Houston dominates the year with 'The Bodyguard' soundtrack; in Britain, Simply Red's 'Stars' tops sales for a second year.",
+  1991: "Simply Red's 'Stars' tops UK sales, but the headlines belong to Nirvana's 'Nevermind' and the death of Freddie Mercury.",
+  1990: "Phil Collins' '...But Seriously' is Britain's biggest album; Sinéad O'Connor's 'Nothing Compares 2 U' is the year's defining single.",
+  1989: "Jason Donovan's 'Ten Good Reasons' is Britain's biggest album; The Stone Roses release a debut that quietly reshapes indie music.",
+  1988: "Kylie Minogue's debut album tops UK sales in the year of acid house and the Second Summer of Love.",
+  1987: "Michael Jackson's 'Bad' is the year's biggest seller in Britain and worldwide; U2 break big with 'The Joshua Tree'.",
+  1986: "Madonna's 'True Blue' is Britain's biggest album of the year; Paul Simon's 'Graceland' sparks a boom in world music.",
+  1985: "Dire Straits' 'Brothers in Arms' tops the year and leads the CD revolution; Live Aid unites rock's aristocracy in July.",
+  1984: "Bruce Springsteen's 'Born in the U.S.A.' is the year's biggest seller worldwide; Band Aid's charity single closes the year at No. 1.",
+  1983: "The Police's 'Synchronicity' is the year's biggest seller worldwide, while Michael Jackson moonwalks into history on television.",
+  1982: "Michael Jackson's 'Thriller' becomes the year's biggest seller worldwide; the first compact discs go on sale in Japan.",
+  1981: "Adam and the Ants' 'Kings of the Wild Frontier' tops UK sales; MTV launches in America and changes pop for good.",
+  1980: "AC/DC's 'Back in Black' is the year's biggest seller worldwide; in December, John Lennon is murdered in New York.",
+  1979: "Blondie's 'Parallel Lines' tops UK sales; Pink Floyd release 'The Wall' and The Clash deliver 'London Calling'.",
+  1978: "The 'Saturday Night Fever' soundtrack is Britain's biggest album of the year, as disco reaches its glittering peak.",
+  1977: "ABBA's 'Arrival' tops UK sales in the year Elvis dies and the Sex Pistols detonate punk with 'Never Mind the Bollocks'.",
+  1976: "ABBA's 'Greatest Hits' tops UK sales, while punk kicks the door in: the Sex Pistols release 'Anarchy in the U.K.'.",
+  1975: "'Best of the Stylistics' is Britain's biggest album; Queen's 'Bohemian Rhapsody' spends nine weeks at No. 1.",
+  1973: "Elton John's 'Don't Shoot Me I'm Only the Piano Player' tops UK sales; Pink Floyd release 'The Dark Side of the Moon'.",
+  1972: "A budget hits compilation, '20 Dynamic Hits', is Britain's biggest album; David Bowie unveils his Ziggy Stardust persona.",
+  1971: "Simon & Garfunkel's 'Bridge Over Troubled Water' tops UK sales for a second year; Led Zeppelin's untitled fourth album appears.",
+  1970: "Simon & Garfunkel's 'Bridge Over Troubled Water' is Britain's biggest album in the year The Beatles split up.",
+  1969: "Woodstock defines the era; Led Zeppelin release their debut, and The Beatles record their final album together, 'Abbey Road'.",
+  1968: "'The Sound of Music' soundtrack returns as Britain's biggest album; The Beatles answer with the sprawling double 'White Album'.",
+  1967: "'Sgt. Pepper's Lonely Hearts Club Band' is Britain's biggest album of the Summer of Love, and rewrites the rulebook.",
+  1966: "'The Sound of Music' tops UK sales again in a landmark year that brings 'Revolver', 'Pet Sounds' and 'Blonde on Blonde'.",
+  1965: "'The Sound of Music' begins its reign as Britain's biggest album; Bob Dylan shocks the Newport Folk Festival by going electric.",
+  1964: "The Beatles conquer America on The Ed Sullivan Show, and 'Beatles for Sale' is Britain's biggest album of the year.",
+  1963: "Beatlemania erupts: 'With the Beatles' is the year's biggest UK album, knocking the band's own debut off No. 1.",
+  1962: "The 'West Side Story' soundtrack is Britain's biggest album; The Beatles release 'Love Me Do' and Bob Dylan his debut.",
+  1961: "Elvis Presley's 'G.I. Blues' is Britain's biggest album; Motown scores its first million-seller with The Miracles' 'Shop Around'.",
+  1960: "The 'South Pacific' soundtrack is Britain's biggest album for a second year; in Liverpool, The Beatles take shape.",
+  1959: "The 'South Pacific' soundtrack tops UK sales, but the year is shadowed by the crash that kills Buddy Holly.",
+  1958: "The 'My Fair Lady' cast recording is Britain's biggest album in the year the first stereo LPs go on sale.",
+  1957: "'The King and I' soundtrack is Britain's biggest album, but rock'n'roll is rising fast: Elvis stars in 'Jailhouse Rock'."
+};
+
+var yearList = document.getElementById("yearList");
+
+(function buildYearList() {
+  if (!yearList) return;
+  var byYear = {};
+  var years = [];
+  for (var i = 0; i < ALL.length; i++) {
+    var r = ALL[i];
+    if (!byYear[r.year]) { byYear[r.year] = []; years.push(r.year); }
+    byYear[r.year].push(r);
+  }
+  years.sort(function (a, b) { return b - a; });
+  var html = "";
+  for (var y = 0; y < years.length; y++) {
+    var yr = years[y];
+    var recs = byYear[yr];
+    html += '<div class="panel">';
+    html += '<div class="panel-head">';
+    html += '<p class="unit">Release year</p>';
+    html += '<h2>' + yr + '</h2>';
+    html += '<p class="meta">' + recs.length + (recs.length === 1 ? ' album' : ' albums') + ' — in catalogue order</p>';
+    if (YEAR_NOTES[yr]) html += '<p class="year-note">' + esc(YEAR_NOTES[yr]) + '</p>';
+    html += '</div>';
+    html += '<ol class="records">';
+    for (var j = 0; j < recs.length; j++) {
+      var rec = recs[j];
+      html += '<li data-n="' + rec.n + '"><span class="n">#' + rec.n + '</span><span class="who"><span class="artist">' + esc(rec.artist) + '</span> – <span class="album">' + esc(rec.album) + '</span>' + (OWN_CLIPS[rec.n] ? '<span class="clip-tag">▶ Steve\'s clip</span>' : '') + (NEW_ARRIVALS[rec.n] ? '<span class="new-badge-inline">New in</span>' : '') + '</span><span class="yr">' + rec.year + '</span></li>';
+    }
+    html += '</ol></div>';
+  }
+  yearList.innerHTML = html;
+})();
+
+/* Tapping a record in the year view opens the same pop-up as elsewhere */
+if (yearList) {
+  yearList.addEventListener("click", function (e) {
+    var t = e.target;
+    var li = t && t.closest ? t.closest("li[data-n]") : null;
+    if (!li) return;
+    var r = BYNUM[parseInt(li.getAttribute("data-n"), 10)];
+    if (r) {
+      selectRecord(r, false);
+      li.classList.add("found");
+    }
+  });
+}
 
 /* Load with no compartment open — just the photo, the intro and the
    finder. The panel invites a first tap; the record pop-up only opens
