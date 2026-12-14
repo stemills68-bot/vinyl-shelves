@@ -317,6 +317,9 @@
   .panel-head .meta { margin: 0; font-size: 14px; color: var(--ink-soft); }
   .panel-head .firstlast { margin: 6px 0 0; font-size: 14px; }
   .panel-head .year-note { margin: 7px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); font-style: italic; }
+  .panel-head .year-flag { display: inline-block; margin-top: 9px; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; line-height: 1.35; }
+  .panel-head .year-flag.flag-in { background: var(--accent); color: #fff; font-weight: 700; }
+  .panel-head .year-flag.flag-gap { background: transparent; border: 1px solid var(--ink-soft); color: var(--ink-soft); font-weight: 600; }
   ol.records {
     list-style: none;
     margin: 0;
@@ -2028,6 +2031,74 @@ var YEAR_NOTES = {
   1957: "'The King and I' soundtrack is Britain's biggest album, but rock'n'roll is rising fast: Elvis stars in 'Jailhouse Rock'."
 };
 
+/* Collection flag per year: whether the year's biggest-selling or most
+   significant artist is in the collection, and who that artist is. */
+var YEAR_FLAGS = {
+  2026: { in: false, artist: "Harry Styles" },
+  2025: { in: true, artist: "Oasis" },
+  2024: { in: true, artist: "Oasis" },
+  2023: { in: true, artist: "The Weeknd" },
+  2022: { in: false, artist: "Harry Styles" },
+  2021: { in: false, artist: "Adele" },
+  2020: { in: false, artist: "BTS" },
+  2019: { in: true, artist: "Billie Eilish" },
+  2018: { in: false, artist: "The Greatest Showman soundtrack" },
+  2016: { in: true, artist: "David Bowie & Prince" },
+  2015: { in: false, artist: "Adele" },
+  2014: { in: true, artist: "Ed Sheeran" },
+  2012: { in: false, artist: "Adele" },
+  2011: { in: false, artist: "Adele" },
+  2009: { in: true, artist: "Michael Jackson" },
+  2008: { in: true, artist: "Coldplay" },
+  2007: { in: false, artist: "Amy Winehouse" },
+  2006: { in: false, artist: "Arctic Monkeys" },
+  2004: { in: false, artist: "Usher" },
+  2002: { in: true, artist: "Eminem" },
+  2000: { in: true, artist: "The Beatles" },
+  1999: { in: false, artist: "Shania Twain" },
+  1998: { in: false, artist: "The Corrs" },
+  1997: { in: true, artist: "Oasis" },
+  1996: { in: false, artist: "Alanis Morissette" },
+  1995: { in: true, artist: "Oasis" },
+  1994: { in: true, artist: "Oasis" },
+  1993: { in: false, artist: "Meat Loaf" },
+  1992: { in: true, artist: "Simply Red" },
+  1991: { in: true, artist: "Simply Red & Nirvana" },
+  1990: { in: true, artist: "Phil Collins" },
+  1989: { in: true, artist: "The Stone Roses" },
+  1988: { in: false, artist: "Kylie Minogue" },
+  1987: { in: true, artist: "Michael Jackson" },
+  1986: { in: false, artist: "Madonna" },
+  1985: { in: true, artist: "Dire Straits" },
+  1984: { in: false, artist: "Bruce Springsteen" },
+  1983: { in: true, artist: "Michael Jackson" },
+  1982: { in: true, artist: "Michael Jackson" },
+  1981: { in: false, artist: "Adam and the Ants" },
+  1980: { in: true, artist: "AC/DC" },
+  1979: { in: true, artist: "Pink Floyd & The Clash" },
+  1978: { in: false, artist: "The Bee Gees (Saturday Night Fever)" },
+  1977: { in: true, artist: "Sex Pistols" },
+  1976: { in: true, artist: "Sex Pistols" },
+  1975: { in: false, artist: "Queen" },
+  1973: { in: true, artist: "Elton John & Pink Floyd" },
+  1972: { in: true, artist: "David Bowie" },
+  1971: { in: true, artist: "Led Zeppelin" },
+  1970: { in: true, artist: "The Beatles" },
+  1969: { in: true, artist: "Led Zeppelin & The Beatles" },
+  1968: { in: true, artist: "The Beatles" },
+  1967: { in: true, artist: "The Beatles" },
+  1966: { in: true, artist: "The Beatles" },
+  1965: { in: true, artist: "Bob Dylan" },
+  1964: { in: true, artist: "The Beatles" },
+  1963: { in: true, artist: "The Beatles" },
+  1962: { in: true, artist: "The Beatles" },
+  1961: { in: false, artist: "Elvis Presley" },
+  1960: { in: true, artist: "The Beatles" },
+  1959: { in: false, artist: "Buddy Holly" },
+  1958: { in: false, artist: "The My Fair Lady cast recording" },
+  1957: { in: false, artist: "Elvis Presley" }
+};
+
 var yearList = document.getElementById("yearList");
 
 (function buildYearList() {
@@ -2050,6 +2121,10 @@ var yearList = document.getElementById("yearList");
     html += '<h2>' + yr + '</h2>';
     html += '<p class="meta">' + recs.length + (recs.length === 1 ? ' album' : ' albums') + ' — in catalogue order</p>';
     if (YEAR_NOTES[yr]) html += '<p class="year-note">' + esc(YEAR_NOTES[yr]) + '</p>';
+    if (YEAR_FLAGS[yr]) {
+      var flag = YEAR_FLAGS[yr];
+      html += '<span class="year-flag ' + (flag.in ? 'flag-in' : 'flag-gap') + '">' + (flag.in ? 'In the collection — ' : 'Not in the collection — ') + esc(flag.artist) + '</span>';
+    }
     html += '</div>';
     html += '<ol class="records">';
     for (var j = 0; j < recs.length; j++) {
